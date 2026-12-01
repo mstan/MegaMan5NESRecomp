@@ -1095,7 +1095,7 @@ void mm5_coop_set(int enabled,int roster) {
     mm5_hud_reset();
     mm5_menu_reset();
     for(int i=0;i<sizeof HOOKS/sizeof *HOOKS;i++)nes_mod_set_function_hook_enabled(HOOKS[i],s_on);
-    nes_mod_set_local_only("MM5 personal co-op (unqualified netplay)",s_on);mm5_view_coop(s_on);
+    mm5_view_coop(s_on);
     mm5_coop_view_set(s_view);
 }
 static int get(uint8_t *out,int cap) {if(cap<sizeof C)return -1;memcpy(C.magic,"MC0D",4);C.enabled=(uint8_t)s_on;C.roster=(uint8_t)s_roster;C.independent=(uint8_t)mm5_coop_independent();C.wait_mode=(uint8_t)s_wait_both;memcpy(out,&C,sizeof C);return sizeof C;}

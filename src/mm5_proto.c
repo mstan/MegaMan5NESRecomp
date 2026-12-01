@@ -263,7 +263,6 @@ bool mm5_proto_set(int enabled, int mode, int start) {
     }
     s_on = enabled != 0;
     for (int i = 0; i < sizeof HOOKS / sizeof *HOOKS; ++i) nes_mod_set_function_hook_enabled(HOOKS[i], s_on);
-    nes_mod_set_local_only("MM5 Proto Man (unqualified netplay)", s_on);
     mm5_view_enable(s_on); return true;
 }
 static int get(uint8_t *out, int cap) {
