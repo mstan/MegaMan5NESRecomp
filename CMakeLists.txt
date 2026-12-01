@@ -38,6 +38,7 @@ nesrecomp_add_cycle_game(MegaMan5Recomp
     GAME_ID "mega-man-5-usa"
     PLAYERS 2
     REGION NTSC
+    BOXART "${CMAKE_SOURCE_DIR}/boxart.tga"
     ${mm5_compiler_args}
     MODS
     HOST_EXTRAS
