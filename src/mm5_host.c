@@ -13,6 +13,7 @@
 #include "cyc_tcp.h"
 #include "mod_function_hooks.h"
 #include "mod_runtime.h"
+#include "cyc_widescreen.h"
 #ifdef CYC_WITH_RECOMP_UI
 #include "recomp_runtime_ui.h"
 #endif
@@ -25,7 +26,6 @@ static unsigned s_extra_lines;
 static void timing(unsigned lines) {
     s_extra_lines=lines;
     if(!lines || cyc_extra_scanlines_supported())cyc_set_extra_scanlines(lines);
-    if(!mm5_net_locked())nes_mod_set_local_only("MM5 CPU budget (unqualified netplay)",lines!=0);
 }
 static void activate_slowdown(void) {if(!mm5_net_locked())timing(262);}
 static void activate_noflicker(void) {if(!mm5_net_locked())mm5_no_flicker_set(1);}
@@ -42,12 +42,12 @@ int mm5_host_apply_settings(Mm5Settings c,int local_seat) {
 }
 
 static void reset(void) {if(mm5_net_locked())return;mm5_coop_set(0,s_coop_roster);mm5_coop_wait_both_set(0);mm5_weapons_set(0);s_proto_on=0;mm5_proto_set(0,s_proto_mode,s_proto_start);mm5_wide_set(0,"fit");mm5_no_flicker_set(0);timing(0); }
-static void activate_wide(void) {
-    if(mm5_net_locked())return;
-    char aspect[24]="fit";
-    nes_mod_option_value("mega-man-5-usa.enhancement.widescreen","widescreen","aspect",aspect,sizeof aspect);
-    mm5_wide_set(1,aspect);
+/* Mega Man 5's projection on the engine's Widescreen mod (cyc_widescreen.h). */
+static void engine_widescreen(void *ctx,bool on,const char *aspect) {
+    (void)ctx;if(mm5_net_locked())return;
+    mm5_wide_set(on?1:0,on&&aspect?aspect:"fit");
 }
+static const CycWidescreen s_engine_widescreen={engine_widescreen,NULL};
 static void activate_weapons(void) {if(!mm5_net_locked())mm5_weapons_set(1);}
 static void activate_proto(void) {
     if(mm5_net_locked())return;
@@ -79,7 +79,7 @@ NES_MOD_CONSTRUCTOR(register_mm5) {
     nes_mod_register_reset_callback(reset);
     nes_mod_register_activation_plugin("mega-man-5-usa.weapons", activate_weapons);
     nes_mod_register_activation_plugin("mega-man-5-usa.protoman", activate_proto);
-    nes_mod_register_activation_plugin("mega-man-5-usa.widescreen", activate_wide);
+    cyc_widescreen_register(&s_engine_widescreen);
     nes_mod_register_activation_plugin("mega-man-5-usa.slowdown", activate_slowdown);
     nes_mod_register_activation_plugin("mega-man-5-usa.noflicker", activate_noflicker);
     nes_mod_register_activation_plugin("mega-man-5-usa.coop",activate_coop);

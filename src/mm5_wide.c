@@ -262,12 +262,11 @@ void mm5_wide_set(int enabled,const char *aspect) {
     else if (aspect && !strcmp(aspect,"stock")) mode=NES_VIDEO_STOCK;
     cyc_video_set_mode(s_on?mode:NES_VIDEO_STOCK);
     mm5_wide_views_changed();
-    nes_mod_set_local_only("MM5 widened world (unqualified netplay)",s_on);
     mm5_view_wide(s_on);
 }
 void mm5_no_flicker_set(int enabled) {
     s_no_flicker=enabled!=0;mm5_wide_views_changed();
-    nes_mod_set_local_only("MM5 complete sprites (unqualified netplay)",s_no_flicker);mm5_view_no_flicker(s_no_flicker);
+    mm5_view_no_flicker(s_no_flicker);
 }
 int mm5_no_flicker_enabled(void) {return s_no_flicker;}
 void mm5_wide_views_changed(void) {

@@ -44,7 +44,6 @@ void mm5_weapons_set(int enabled) {
     s_on = enabled != 0;
     for(int i=0;i<2;i++)s_players[i].previous=s_players[i].pending=0;
     nes_mod_set_function_hook_enabled("mm5.player", s_on);
-    nes_mod_set_local_only("MM5 weapon switching (unqualified netplay)", s_on);
 }
 void mm5_weapons_power(void) {
     memset(s_players,0,sizeof s_players);

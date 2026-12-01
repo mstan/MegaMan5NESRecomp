@@ -38,9 +38,8 @@ nesrecomp_add_cycle_game(MegaMan5Recomp
     GAME_ID "mega-man-5-usa"
     PLAYERS 2
     REGION NTSC
-    BOXART "${CMAKE_SOURCE_DIR}/boxart.tga"
+    BOXART "${CMAKE_SOURCE_DIR}/boxart.tga" WIDESCREEN
     ${mm5_compiler_args}
-    MODS
     HOST_EXTRAS
         "${CMAKE_CURRENT_SOURCE_DIR}/src/mm5_host.c"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/mm5_net.c"
@@ -53,18 +52,14 @@ nesrecomp_add_cycle_game(MegaMan5Recomp
         "${CMAKE_CURRENT_SOURCE_DIR}/src/mm5_wide.c"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/mm5_weapons.c"
         "${CMAKE_CURRENT_SOURCE_DIR}/src/mm5_proto.c"
-        "${CMAKE_CURRENT_SOURCE_DIR}/src/mm5_view.c"
-        "${NESRECOMP_ROOT}/runner/cyc/cyc_protoman_atlas.c")
+        "${CMAKE_CURRENT_SOURCE_DIR}/src/mm5_view.c")
+# Shared Mega Man content: the Proto Man atlas.
+include("${NESRECOMP_ROOT}/content/megaman/megaman.cmake")
+nesrecomp_megaman_content(MegaMan5Recomp PROTOMAN_ATLAS)
 target_include_directories(MegaMan5Recomp PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src"
     "${CMAKE_CURRENT_BINARY_DIR}" "${NESRECOMP_ROOT}/runner/src")
-option(MM5_ENABLE_NETPLAY "Build the shared rollback netplay and lobby" ON)
-option(MM5_NETPLAY_QUALIFIED "Enable the qualified MM5 simulation profile" ON)
-if(MM5_ENABLE_NETPLAY OR NESRECOMP_ENABLE_NET)
-    nesrecomp_enable_recomp_net(MegaMan5Recomp)
-    if(MM5_NETPLAY_QUALIFIED)
-        target_compile_definitions(MegaMan5Recomp PRIVATE MM5_NETPLAY_QUALIFIED=1)
-    endif()
-endif()
+# Online co-op: this title opts in to the engine's netplay.
+nesrecomp_enable_recomp_net(MegaMan5Recomp)
 option(MM5_NETPLAY_TEST_BOOT "Allow exact current-build preadmission QA fixtures" OFF)
 if(MM5_NETPLAY_TEST_BOOT)
     set_property(SOURCE "${NESRECOMP_ROOT}/runner/cyc/cyc_net.c" APPEND PROPERTY COMPILE_DEFINITIONS NESRECOMP_NET_TEST_BOOT=1)
